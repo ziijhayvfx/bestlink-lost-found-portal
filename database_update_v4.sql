@@ -1,0 +1,15 @@
+USE bestlink_lost_found;
+UPDATE categories SET icon='wallet' WHERE name='Wallet';
+UPDATE categories SET icon='file' WHERE name='ID / Cards';
+UPDATE categories SET icon='box' WHERE name='Bottle / Tumbler';
+UPDATE categories SET icon='dashboard' WHERE name='Electronics';
+UPDATE categories SET icon='box' WHERE name='Phone';
+UPDATE categories SET icon='key' WHERE name='Keys';
+UPDATE categories SET icon='umbrella' WHERE name='Umbrella';
+UPDATE categories SET icon='box' WHERE name='Bag';
+UPDATE categories SET icon='box' WHERE name='Clothing';
+UPDATE categories SET icon='book' WHERE name='Books';
+UPDATE categories SET icon='box' WHERE name='Calculator';
+UPDATE categories SET icon='box' WHERE name='Accessories';
+UPDATE categories SET icon='file' WHERE name='Documents';
+UPDATE categories SET icon='box' WHERE name='Others';

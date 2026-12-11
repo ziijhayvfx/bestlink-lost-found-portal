@@ -1,0 +1,6 @@
+SET @has_pickup := (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='items' AND COLUMN_NAME='pickup_code');
+SET @alter_sql := IF(@has_pickup=0,'ALTER TABLE items ADD COLUMN pickup_code VARCHAR(20) DEFAULT NULL UNIQUE AFTER photo','SELECT 1');
+PREPARE stmt FROM @alter_sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+SET @has_parent := (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='item_comments' AND COLUMN_NAME='parent_id');
+SET @alter_sql := IF(@has_parent=0,'ALTER TABLE item_comments ADD COLUMN parent_id INT DEFAULT NULL AFTER user_id, ADD CONSTRAINT fk_comment_parent FOREIGN KEY (parent_id) REFERENCES item_comments(id) ON DELETE CASCADE','SELECT 1');
+PREPARE stmt FROM @alter_sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
